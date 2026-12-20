@@ -3,7 +3,7 @@
 Two standalone OBS Studio plugins for Apple Silicon Macs:
 
 - **`obs-coreaudio-tap`** — Per-app and system audio capture using CoreAudio Process Taps instead of ScreenCaptureKit, avoiding `WindowServer` / `replayd` frame drops while gaming.
-- **`obs-vt-pro`** — Apple VideoToolbox H.264 and HEVC hardware encoders with capped VBR, 20-frame lookahead, spatial AQ, and quantization scaling matrix presets for sharper low-bitrate streams.
+- **`obs-vt-pro`** — Apple VideoToolbox H.264 and HEVC hardware encoders with capped VBR, optional lookahead, spatial AQ, and quantization scaling matrix presets for sharper low-bitrate streams.
 
 Each builds as its own `.plugin` bundle so you can install one or both.
 
@@ -50,7 +50,7 @@ Go to **Settings → Output → Streaming** (or **Recording**) and select:
 
 Recommended Twitch defaults:
 - Bitrate `6000–7500 kbps` (uncheck **Enable Enhanced Broadcasting** and enable **Ignore streaming service setting recommendations** in **Settings → Stream** to go above `6000 kbps`)
-- LookAhead: `20` frames (~333 ms stream delay, zero local gameplay latency)
+- LookAhead: `0` (lowest overhead while gaming) or `20` (~+0.5 VMAF, +333 ms stream delay, higher memory usage)
 - QSM Preset: `6` (sharpest detail) or `7` (cleanest flat textures)
 
 ## Benchmarks (Apple M1 Pro, 1080p60)

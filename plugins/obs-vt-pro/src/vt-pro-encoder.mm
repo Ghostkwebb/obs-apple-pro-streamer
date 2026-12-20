@@ -38,7 +38,7 @@ struct VtProEncoder {
     int bitrate{7700};
     int max_bitrate{7950};
     double vbv_duration{3.0};
-    int lookahead{20};
+    int lookahead{0};
     int qsm_preset{6};
     bool spatial_aq{true};
     bool bframes{true};
@@ -646,7 +646,7 @@ static void vt_pro_defaults_common(obs_data_t *settings, bool is_hevc) {
     obs_data_set_default_int(settings, "bitrate", 7700);
     obs_data_set_default_int(settings, "max_bitrate", 7950);
     obs_data_set_default_double(settings, "vbv_duration", 3.0);
-    obs_data_set_default_int(settings, "lookahead", 20);
+    obs_data_set_default_int(settings, "lookahead", 0);
     obs_data_set_default_int(settings, "qsm_preset", 6);
     obs_data_set_default_bool(settings, "spatial_aq", true);
     obs_data_set_default_bool(settings, "bframes", true);
