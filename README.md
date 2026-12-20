@@ -16,16 +16,20 @@ Each builds as its own `.plugin` bundle so you can install one or both.
 
 ## Installation
 
-1. Copy `obs-coreaudio-tap.plugin` and/or `obs-vt-pro.plugin` into:
+1. Download and unzip a release from [GitHub Releases](https://github.com/Ghostkwebb/obs-apple-pro-streamer/releases):
+   - `obs-apple-pro-streamer-macos-arm64.zip` — both plugins
+   - `obs-coreaudio-tap-macos-arm64.zip` — audio capture only
+   - `obs-vt-pro-macos-arm64.zip` — VideoToolbox encoder only
+2. Copy the `.plugin` bundle(s) into:
    ```zsh
    ~/Library/Application Support/obs-studio/plugins/
    ```
-2. If downloaded from GitHub Releases, clear macOS quarantine:
+3. Clear macOS quarantine on the copied bundle(s):
    ```zsh
    xattr -dr com.apple.quarantine "$HOME/Library/Application Support/obs-studio/plugins/obs-coreaudio-tap.plugin"
    xattr -dr com.apple.quarantine "$HOME/Library/Application Support/obs-studio/plugins/obs-vt-pro.plugin"
    ```
-3. Restart OBS.
+4. Restart OBS.
 
 ## Usage
 
