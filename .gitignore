@@ -1,0 +1,9 @@
+build/
+_deps/
+.deps/
+.DS_Store
+*.xcworkspace
+*.xcodeproj
+*.swp
+*.swo
+*~

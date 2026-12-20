@@ -1,0 +1,50 @@
+name: Build macOS Plugins
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install OBS Studio
+        run: brew install --cask obs
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Verify bundles
+        run: |
+          otool -L build/dist/obs-coreaudio-tap.plugin/Contents/MacOS/obs-coreaudio-tap
+          otool -L build/dist/obs-vt-pro.plugin/Contents/MacOS/obs-vt-pro
+          codesign --verify --deep --strict --verbose=2 build/dist/obs-coreaudio-tap.plugin
+          codesign --verify --deep --strict --verbose=2 build/dist/obs-vt-pro.plugin
+
+      - name: Package release archive
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent build/dist/obs-coreaudio-tap.plugin artifacts/obs-coreaudio-tap-macos-arm64.zip
+          ditto -c -k --sequesterRsrc --keepParent build/dist/obs-vt-pro.plugin artifacts/obs-vt-pro-macos-arm64.zip
+          (cd build/dist && zip -r ../../artifacts/obs-apple-pro-streamer-macos-arm64.zip obs-coreaudio-tap.plugin obs-vt-pro.plugin)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: obs-apple-pro-streamer-macos-arm64
+          path: artifacts/*.zip
+
+      - name: Attach to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.zip
