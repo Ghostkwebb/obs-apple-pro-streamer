@@ -149,8 +149,8 @@ static void apply_rate_control(VtProEncoder *enc, VTCompressionSessionRef s) {
 
     if (enc->rate_control == "VBR") {
         if (@available(macOS 26.0, *)) {
-            set_prop_int(s, kVTCompressionPropertyKey_VariableBitRate, avg_bps, "VariableBitRate");
-            set_prop_int(s, kVTCompressionPropertyKey_VBVMaxBitRate, max_bps, "VBVMaxBitRate");
+            set_prop_int(s, CFSTR("VariableBitRate"), avg_bps, "VariableBitRate");
+            set_prop_int(s, CFSTR("VBVMaxBitRate"), max_bps, "VBVMaxBitRate");
             set_prop_double(s, CFSTR("VBVBufferDuration"), enc->vbv_duration, "VBVBufferDuration");
             set_prop_int(s, CFSTR("VBVInitialDelayPercentage"), 90, "VBVInitialDelayPercentage");
             return;

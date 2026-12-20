@@ -7,7 +7,7 @@ endif()
 set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Target macOS architecture")
 set(CMAKE_OSX_DEPLOYMENT_TARGET "14.2" CACHE STRING "Minimum macOS version")
 
-project(obs-apple-pro-streamer VERSION 0.1.0 LANGUAGES C CXX OBJCXX)
+project(obs-apple-pro-streamer VERSION 1.0.0 LANGUAGES C CXX OBJCXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
