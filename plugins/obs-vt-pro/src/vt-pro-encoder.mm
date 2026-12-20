@@ -411,7 +411,7 @@ static bool create_session(VtProEncoder *enc) {
 }
 
 static void read_settings(VtProEncoder *enc, obs_data_t *settings) {
-    enc->rate_control = obs_data_get_string(settings, "rate_control");
+    enc->rate_control = obs_data_get_string(settings, "vt_rate_control");
     if (enc->rate_control.empty()) {
         enc->rate_control = "VBR";
     }
@@ -642,7 +642,7 @@ static void vt_pro_get_video_info(void *, struct video_scale_info *info) {
 }
 
 static void vt_pro_defaults_common(obs_data_t *settings, bool is_hevc) {
-    obs_data_set_default_string(settings, "rate_control", "VBR");
+    obs_data_set_default_string(settings, "vt_rate_control", "VBR");
     obs_data_set_default_int(settings, "bitrate", 7700);
     obs_data_set_default_int(settings, "max_bitrate", 7950);
     obs_data_set_default_double(settings, "vbv_duration", 3.0);
@@ -663,7 +663,7 @@ static void vt_pro_hevc_defaults(obs_data_t *settings) {
 }
 
 static bool rc_modified(obs_properties_t *props, obs_property_t *, obs_data_t *settings) {
-    const char *rc = obs_data_get_string(settings, "rate_control");
+    const char *rc = obs_data_get_string(settings, "vt_rate_control");
     bool is_vbr = (!rc || strcmp(rc, "VBR") == 0);
     const char *const vbr_only[] = {"max_bitrate", "vbv_duration", "lookahead"};
     for (const char *name : vbr_only) {
@@ -678,7 +678,7 @@ static bool rc_modified(obs_properties_t *props, obs_property_t *, obs_data_t *s
 static obs_properties_t *vt_pro_properties_common(bool is_hevc) {
     obs_properties_t *props = obs_properties_create();
 
-    obs_property_t *rc = obs_properties_add_list(props, "rate_control", obs_module_text("RateControl"),
+    obs_property_t *rc = obs_properties_add_list(props, "vt_rate_control", obs_module_text("RateControl"),
                                                  OBS_COMBO_TYPE_LIST, OBS_COMBO_FORMAT_STRING);
     obs_property_list_add_string(rc, obs_module_text("RateControl.VBR"), "VBR");
     obs_property_list_add_string(rc, obs_module_text("RateControl.CBR"), "CBR");
